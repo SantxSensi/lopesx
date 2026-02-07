@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANTX PAINEL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#8b0000 0%,#000 70%);
+  font-family:'Oxanium',sans-serif;
+  color:#fff;
+  overflow:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(circle at 30% 20%,rgba(255,0,0,.25),transparent 60%),
+    radial-gradient(circle at 70% 80%,rgba(255,0,0,.18),transparent 65%);
+  animation:bgMove 6s infinite alternate ease-in-out;
+}
+@keyframes bgMove{to{transform:scale(1.15)}}
+
+.center{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:1;
+}
+
+.card{
+  width:92%;
+  max-width:480px;
+  background:rgba(0,0,0,.35);
+  border:2px solid rgba(255,0,0,.8);
+  border-radius:28px;
+  padding:32px 26px;
+  backdrop-filter:blur(18px);
+  box-shadow:0 0 45px rgba(255,0,0,.75);
+  text-align:center;
+  position:relative;
+}
+
+.title{
+  font-family:'Orbitron',sans-serif;
+  font-size:34px;
+  font-weight:900;
+  color:#ff1a1a;
+  letter-spacing:4px;
+  text-shadow:0 0 35px rgba(255,0,0,1);
+  margin-bottom:30px;
+}
+
+button,select{
+  width:100%;
+  padding:16px;
+  margin-top:14px;
+  border-radius:22px;
+  border:2px solid rgba(255,0,0,.7);
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  font-size:14px;
+}
+
+button{
+  font-family:'Orbitron',sans-serif;
+  letter-spacing:2px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff0000,#5a0000);
+}
+
+.hidden{display:none}
+
+.result{
+  margin-top:18px;
+  background:rgba(0,0,0,.55);
+  padding:18px;
+  border-radius:22px;
+  border:1px solid rgba(255,0,0,.7);
+  line-height:1.7;
+  text-align:left;
+}
+
+/* MENU */
+.menu{
+  position:absolute;
+  top:16px;
+  right:16px;
+}
+.menu-btn{
+  width:36px;
+  height:28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+}
+.menu-btn span{
+  height:6px;
+  border-radius:6px;
+  background:#ff0000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div class="center" id="home">
+  <div class="card">
+    <div class="title">SANTX PAINEL 🩸</div>
+    <button onclick="enter()">ENTRAR</button>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div class="center hidden" id="panel">
+  <div class="card">
+
+    <div class="menu">
+      <div class="menu-btn" onclick="suporte()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <button onclick="ios()">GERADOR DE SENSI iOS</button>
+    <button onclick="android()">GERADOR DE SENSI ANDROID</button>
+    <button onclick="aim()">AIM PRECISION</button>
+    <button onclick="fps()">FPS BOOSTER</button>
+
+    <div id="content"></div>
+  </div>
+</div>
+
+<script>
+const home=document.getElementById("home");
+const panel=document.getElementById("panel");
+const content=document.getElementById("content");
+
+const r=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+
+function enter(){
+  home.classList.add("hidden");
+  panel.classList.remove("hidden");
+}
+
+function sangue(botao){
+  if(botao<=35) return "Desativado (Mais FPS)";
+  if(botao<=48) return "Escuro (Equilíbrio)";
+  return "Vermelho (Mais Visível)";
+}
+
+function gerar(tipo){
+  const botao=r(25,58);
+  const s=sangue(botao);
+  content.innerHTML=`
+  <div class="result">
+  <b>${tipo}</b><br><br>
+  🎯 Geral: ${r(150,195)}<br>
+  🔴 Ponto Vermelho: ${r(135,175)}<br>
+  🔍 2X: ${r(120,165)}<br>
+  🔭 4X: ${r(100,145)}<br><br>
+  🔘 Botão de Atirar: ${botao}<br>
+  🩸 Tipo de Sangue: ${s}
+  </div>`;
+}
+
+function ios(){gerar("📱 GERADOR iOS")}
+function android(){gerar("🤖 GERADOR ANDROID")}
+
+function aim(){
+  const botao=r(30,58);
+  content.innerHTML=`
+  <div class="result">
+  <b>🎯 AIM PRECISION</b><br><br>
+  🎯 Geral: ${r(165,190)}<br>
+  🔴 Ponto Vermelho: ${r(150,175)}<br>
+  🔍 2X: ${r(135,165)}<br>
+  🔭 4X: ${r(115,145)}<br><br>
+  🔘 Botão de Atirar: ${botao}<br>
+  🩸 Tipo de Sangue: ${sangue(botao)}
+  </div>`;
+}
+
+function fps(){
+  content.innerHTML=`
+  <div class="result">
+  <b>🚀 FPS BOOSTER</b><br><br>
+  <button>✔ Melhorar FPS</button>
+  <button>✔ Melhorar Touch</button>
+  <button>✔ Otimizar Sensibilidade</button>
+  </div>`;
+}
+
+function suporte(){
+  window.location.href="https://discord.gg/santxsensi";
+}
+</script>
+
+</body>
+</html>
